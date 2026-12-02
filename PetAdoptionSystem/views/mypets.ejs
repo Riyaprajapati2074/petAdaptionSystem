@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>My Pets</title>
+    <style>
+        /* Enhanced CSS Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            margin-top: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img-top {
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .card-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: #15407d;
+        }
+        .pet-type {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        .card-text {
+            margin-bottom: 15px;
+        }
+        .list-group-item {
+            font-size: 0.9rem;
+            color: #495057;
+            border: none;
+        }
+        .uploaded-time {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        .btn-primary,
+        .btn-danger,
+        .btn-update {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+        .btn-group {
+            margin-bottom: 5px;
+        }
+        .form-check-inline {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-4">
+        <div class="row">
+            <% userPets.forEach(pet => { %>
+                <!-- Render pet details here -->
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="<%= pet.coverImageURL %>" class="card-img-top" alt="<%= pet.petName %>">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= pet.petName %></h5>
+                            <h6 class="pet-type"><%= pet.petType %></h6>
+                            <p class="card-text"><%= pet.additionalInfo %></p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Age: <%= pet.petAge %> years old</li>
+                            <li class="list-group-item">Medical History: <%= pet.petMedicalHis %></li>
+                            <li class="list-group-item"><i class="fas fa-home me-3"></i><%= pet.petAddress %></li>
+                            <li class="list-group-item"><i class="fas fa-phone me-3"></i> +91 <%= pet.petContactNo %></li>
+                            <li class="list-group-item uploaded-time">Uploaded: <%= new Date(pet.createdAt).toLocaleString() %></li>
+                            <li class="list-group-item uploaded-time">Adoption Status: <%= pet.adoptionStatus %></li>
+                        </ul>
+                        <div class="card-footer">
+                            <div class="btn-group" role="group">
+                                <!-- View Button -->
+                                <a href="/pet/<%= pet._id %>" class="btn btn-primary" style= "border-radius: 5px;">View</a>
+                                <!-- Delete Button -->
+                                <% if (pet.createdBy._id.toString() === user._id.toString()) { %>
+                                <form action="/user/<%= pet._id %>/delete" method="POST">
+                                    <button type="submit" class="btn btn-danger btn-sm" style="margin-left: 5px;">Delete</button>
+                                </form>
+                                <% } %>
+                            </div>
+
+                            <!-- Radio Buttons for Update -->
+                            <form action="/user/<%= pet._id %>/updateAdoptionStatus" method="POST">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="adoptionStatus" id="adopted" value="Adopted">
+                                    <label class="form-check-label" for="adopted">Adopted</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="adoptionStatus" id="not-adopted" value="Not Adopted">
+                                    <label class="form-check-label" for="not-adopted">Not Adopted</label>
+                                </div>
+                                <button type="submit" class="btn btn-update btn-sm" style="background-color: #375900; color: white;">Update Adoption Status</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

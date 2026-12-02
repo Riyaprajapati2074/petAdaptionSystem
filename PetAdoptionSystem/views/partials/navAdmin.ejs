@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Admin Dashboard</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Home' ? 'active' : '' %>" aria-current="page" href="http://localhost:8001/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Dashboard' ? 'active' : '' %>" aria-current="page" href="/admin/dashboard">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Pet Management' ? 'active' : '' %>" href="/admin/pets">Pet Management</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'User Management' ? 'active' : '' %>" href="/admin/users">User Management</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Donation Management' ? 'active' : '' %>" href="/admin/donations">Donation Management</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Feedback Management' ? 'active' : '' %>" href="/admin/feedback">Feedback Management</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto">
+                <!-- Add the button for generating reports -->
+                <li class="nav-item">
+                    <a class="nav-link btn" href="/admin/reports/generate" role="button" style="width: 150px; height: 40px; display: flex; align-items: center; align-content: center; color: black; background-color:rgb(221, 7, 67);">Generate Reports</a>
+                </li>
+                <!-- End of button for generating reports -->
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Admin Profile
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="http://localhost:8001/">Home</a></li>
+
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/user/logout">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

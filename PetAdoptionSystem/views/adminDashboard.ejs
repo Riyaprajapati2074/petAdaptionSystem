@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-BmbxuPwQa2lc/FVzB1RSZt+YGbN+CqVnI1gJtG1lHiFYLUAzoDGMpDwF/cf9HP+J" crossorigin="anonymous">
+    <style>
+        #tableheader{
+            background-color: #abaeda;
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/navAdmin') %>
+    <div class="container mt-4">
+        <h1 class="mb-4">Admin Dashboard</h1>
+
+        <div class="row">
+            <!-- Card: Total Pets -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Pets</h5>
+                        <p class="card-text"><%= totalPets %></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Total Users -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Users</h5>
+                        <p class="card-text"><%= totalUsers %></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Total Donations -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Donations</h5>
+                        <p class="card-text">₹<%=totalDonations %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Pet Listings -->
+        <div class="mt-4">
+            <h3>Latest Pet Listings</h3>
+            <table class="table">
+                <thead>
+                    <tr id="tableheader">
+                        <th scope="col">Pet Name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% latestPets.forEach(pet => { %>
+                        <tr>
+                            <td><%= pet.petName %></td>
+                            <td><%= pet.petType %></td>
+                            <td><%= pet.adoptionStatus %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-5MdHJ1xNqTScPEvsrU/6s41r5BW0o8bAAfrK2j1Qk2VpTpHFGyjz71LZWjau4zEM" crossorigin="anonymous">
+    </script>
+        <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

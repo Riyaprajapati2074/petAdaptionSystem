@@ -1,0 +1,29 @@
+<!-- user_profile.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>User Profile</title>
+    <!-- Add your CSS links or styles here -->
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container">
+        <h1>User Profile</h1>
+        <div class="profile-info">
+            <!-- Display user information here -->
+            <p><strong>Name:</strong> <%= user.fullName %></p>
+            <p><strong>Email:</strong> <%= user.email %></p>
+            <p><strong>Role:</strong> <%= user.role %></p>
+            <p><strong>Address:</strong> <%= user.address %></p>
+            <!-- Add more user information as needed -->
+        </div>
+        <!-- Add any additional sections or features you want to include -->
+    </div>
+
+    <%- include('./partials/footer') %>
+    <!-- Add your JavaScript links or scripts here -->
+</body>
+</html>

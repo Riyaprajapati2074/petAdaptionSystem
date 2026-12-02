@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Signin</title>
+    <style>
+        /* Enhanced CSS Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            margin-top: 50px;
+            position: relative;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group-addon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 100%;
+            background-color: #31473A;
+            color: #EDF4F2;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .form-control {
+            border-radius: 0 5px 5px 0;
+            border: 2px solid #31473A;
+            padding-left: 50px;
+        }
+        .btn-primary {
+            background-color: #31473A;
+            border-color: #31473A;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #2A3C2E;
+            border-color: #2A3C2E;
+        }
+        .btn-primary:focus {
+            outline: none;
+        }
+        .transparent-overlay {
+            position: absolute;
+            top: -10px; /* Adjusted position */
+            left: -10px; /* Adjusted position */
+            width: calc(100% + 20px); /* Adjusted width */
+            height: calc(100% + 20px); /* Adjusted height */
+            background-color: rgba(49, 71, 58, 0.1); /* Adjusted color */
+            z-index: 1;
+            border-radius: 15px; /* Adjusted border-radius */
+            pointer-events: none; /* Allow click-through */
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-4">
+        <div class="transparent-overlay"></div>
+        <form action="/user/signin" method="post">
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Email address</label>
+                <input type="email" name="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
+                <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" id="exampleInputPassword1" />
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Add New Pet</title>
+    <style>
+        /* Enhanced CSS Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            margin-top: 50px;
+            max-width: 600px;
+            position: relative;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group-addon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 100%;
+            background-color: #31473A;
+            color: #EDF4F2;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .form-control {
+            border-radius: 0 5px 5px 0;
+            border: 2px solid #31473A;
+            padding-left: 50px;
+        }
+        .btn-primary {
+            background-color: #31473A;
+            border-color: #31473A;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #2A3C2E;
+            border-color: #2A3C2E;
+        }
+        .btn-primary:focus {
+            outline: none;
+        }
+        .transparent-overlay {
+            position: absolute;
+            top: -10px; /* Adjusted position */
+            left: -10px; /* Adjusted position */
+            width: calc(100% + 20px); /* Adjusted width */
+            height: calc(100% + 20px); /* Adjusted height */
+            background-color: rgba(49, 71, 58, 0.1); /* Adjusted color */
+            z-index: 1;
+            border-radius: 15px; /* Adjusted border-radius */
+            pointer-events: none; /* Allow click-through */
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container">
+        <form action="/pet" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">1</div>
+                    <input type="file" class="form-control" id="coverImage" name="coverImage" aria-describedby="coverImage" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="transparent-overlay"></div>
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">2</div>
+                    <input type="text" class="form-control" id="petName" name="petName" aria-describedby="petName" placeholder="Enter pet's name" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">3</div>
+                    <select class="form-control" id="petType" name="petType">
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Goat">Goat</option>
+                        <option value="Rabbit">Rabbit</option>
+                        <option value="Bird">Bird</option>
+                        <option value="Fish">Fish</option>
+                        <option value="Guinea_pig">Guinea Pig</option>
+                        <option value="Hamster">Hamster</option>
+                        <option value="Turtle">Turtle</option>
+                        <option value="snake">Snake</option>
+                        <option value="Lizard">Lizard</option>
+                        <option value="ferret">Ferret</option>
+                        <option value="horse">Horse</option>
+                        <option value="parrot">Parrot</option>
+                        <option value="rat">Rat</option>
+                        <option value="mouse">Mouse</option>
+                        <option value="gerbil">Gerbil</option>
+                        <option value="hedgehog">Hedgehog</option>
+                        <option value="hermit_crab">Hermit Crab</option>
+                        <option value="tarantula">Tarantula</option>
+                        <option value="other">Other (Not in the list)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">4</div>
+                    <input type="number" class="form-control" id="petAge" name="petAge" aria-describedby="petAge" placeholder="Enter pet's age" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">5</div>
+                    <input type="text" class="form-control" id="petMedicalHis" name="petMedicalHis" aria-describedby="petMedicalHis" placeholder="Enter pet's medical history" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">6</div>
+                    <input type="text" class="form-control" id="petAddress" name="petAddress" aria-describedby="petAddress" placeholder="Enter owner's address" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">7</div>
+                    <input type="text" class="form-control" id="petContactNo" name="petContactNo" aria-describedby="petContactNo" placeholder="Enter owner's contact number" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <div class="input-group">
+                    <div class="input-group-addon">8</div>
+                    <input type="text" class="form-control" id="additionalInfo" name="additionalInfo" aria-describedby="additionalInfo" placeholder="Enter any additional information" />
+                </div>
+            </div>
+            <!-- Add other input groups here -->
+            <div class="form-group">
+                <button class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Pet Details</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .containerr {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            font-weight: bold;
+            color: #15407d;
+            color: #51555a;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            text-align: left;
+        }
+        .comment {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .comment img {
+            width: 40px; /* Adjusted size */
+            height: 40px; /* Adjusted size */
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        .created-by img {
+            width: 30px; /* Adjusted size */
+            height: 30px; /* Adjusted size */
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .comment-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .comment-info strong {
+            margin-right: 10px;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: #777;
+        }
+        .comment-content {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+   
+       
+    <% if (locals.user && locals.user.role === 'ADMIN') { %>
+      <%- include('./partials/navAdmin') %>
+        
+    <% } else { %>
+        <%- include('./partials/nav') %>
+    <% } %>
+
+    <div class="containerr mt-4">
+        <h1><%= pet.petName %></h1>
+        <img src="<%= pet.coverImageURL %>" width="100%" alt="<%= pet.petName %>" />
+        <table class="mt-3">
+            <tr>
+                <th>Pet Detail</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Pet Name</td>
+                <td><%= pet.petName %></td>
+            </tr>
+            <tr>
+                <td>Pet Type</td>
+                <td><%= pet.petType %></td>
+            </tr>
+            <tr>
+                <td>Pet Age</td>
+                <td><%= pet.petAge %></td>
+            </tr>
+            <tr>
+                <td>Pet Medical History</td>
+                <td><%= pet.petMedicalHis %></td>
+            </tr>
+            <tr>
+                <td>Pet Address</td>
+                <td><%= pet.petAddress %></td>
+            </tr>
+            <tr>
+                <td>Contact Number</td>
+                <td><%= pet.petContactNo %></td>
+            </tr>
+            <tr>
+                <td>Additional Info</td>
+                <td><%= pet.additionalInfo %></td>
+            </tr>
+            <tr>
+                <td>Uploaded</td>
+                <td><%= new Date(pet.createdAt).toLocaleString() %></td>
+            </tr>
+            <tr>
+               
+                <% if (pet.createdBy) { %>
+                    <p> Created by: <%= pet.createdBy.fullName %> </p>
+                <% } else { %>
+                    User Deleted
+                <% } %>
+            </tr>
+        </table>
+    </div>
+
+    <div class="containerr mt-4">
+        
+        <tr>
+            <td>Uploaded by</td>
+            <td>
+                <% if (pet.createdBy) { %>
+                    <%= pet.createdBy.fullName %>
+                <% } else { %>
+                    User Deleted
+                <% } %>
+            </td>
+        </tr>
+        
+    </div>
+
+    <div class="containerr mt-4">
+        <h2>Comments (<%= comments.length %>)</h2>
+        <% if (locals.user) { %>
+            <form action="/pet/comment/<%= pet._id %>" method="post">
+                <div class="form-group">
+                    <input type="text" name="content" class="form-control" placeholder="Enter your comment" />
+                </div>
+                <button class="btn btn-primary" type="submit">Add Comment</button>
+            </form>
+        <% } %>
+        <div class="comments">
+            <% comments.forEach(comment => { %>
+                <div class="comment">
+                    <div class="comment-info">
+                        <% if (comment.createdBy) { %>
+                            <img src="<%= comment.createdBy.profileImageURL %>" alt="<%= comment.createdBy.fullName %>" />
+                            <strong><%= comment.createdBy.fullName %></strong>
+                        <% } else { %>
+                            <span>Unknown User</span>
+                        <% } %>
+                        <span class="comment-time"><%= new Date(comment.createdAt).toLocaleString() %></span>
+        
+                        <% if (user && user.role === 'ADMIN') { %>
+                            <form action="/admin/<%= pet._id %>/comment/<%= comment._id %>/delete" method="post" class="delete-comment-form">
+                                <button type="submit" class="btn btn-danger btn-sm" style="margin-left: 10px;">Delete</button>
+                            </form>
+                        <% } %>    
+        
+                    </div>
+                    <p class="comment-content"><%= comment.content %></p>
+                </div>
+            <% }) %>
+        </div>
+        
+    </div>
+
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

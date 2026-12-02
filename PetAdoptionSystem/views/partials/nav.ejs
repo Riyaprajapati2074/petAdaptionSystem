@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <!-- Brand -->
+        <a class="navbar-brand" href="http://localhost:8001/" style="font-family: 'Times New Roman', Times, serif; border: 1px solid #c24d2c; padding: 6px; border-radius: 10px; color: #f8b500;">Pet Adoption System</a>
+
+        <!-- Toggler button for mobile view -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <!-- Home link -->
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Home' ? 'active' : '' %>" aria-current="page" href="http://localhost:8001/">Home</a>
+                </li>
+
+                <!-- Admin Dashboard link -->
+                <% if (locals.user && locals.user.role === 'ADMIN') { %>
+                    <li class="nav-item">
+                        <a class="nav-link <%= currentPage === 'Dashboard' ? 'active' : '' %>" href="/admin/dashboard">Admin Dashboard</a>
+                    </li>
+                    <!-- Add more admin-specific links here -->
+                <% } %>
+
+                <!-- Add Pet link -->
+                <% if (locals.user) { %>
+                    <li class="nav-item">
+                        <a class="nav-link <%= currentPage === 'Add Pet' ? 'active' : '' %>" href="/pet/add-new">Add Pet</a>
+                    </li>
+                <% } %>
+
+                <!-- My Pets link (visible only when user is logged in) -->
+                <% if (locals.user) { %>
+                    <li class="nav-item">
+                        <a class="nav-link <%= currentPage === 'My Pets' ? 'active' : '' %>" href="/user/mypets">My Pets</a>
+                    </li>
+                <% } %>
+            </ul>
+
+            <!-- Search bar -->
+            <form class="d-flex mx-auto my-2 my-lg-0" action="/user/search" method="get">
+                <input class="form-control me-2" style="width: 300px;" type="search" name="query" placeholder="Search pet types..." aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+
+            <!-- Additional links -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Donate' ? 'active' : '' %>" href="/user/donate">Donate</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPage === 'Feedback' ? 'active' : '' %>" href="/user/feedback">Feedback</a>
+                </li>
+            </ul>
+
+            <!-- Account dropdown -->
+            <% if (locals.user) { %>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          <!-- account   -->
+                          <%= user.fullName %>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+                            <li><a class="dropdown-item" href="/user/logout">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            <% } else { %>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link <%= currentPage === 'Sign Up' ? 'active' : '' %>" href="/user/signup">Create Account</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <%= currentPage === 'Sign In' ? 'active' : '' %>" href="/user/signin">Sign In</a>
+                    </li>
+                </ul>
+            <% } %>
+        </div>
+    </div>
+</nav>

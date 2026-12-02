@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-BmbxuPwQa2lc/FVzB1RSZt+YGbN+CqVnI1gJtG1lHiFYLUAzoDGMpDwF/cf9HP+J" crossorigin="anonymous">
+    <style>
+        
+        thead{
+            background-color: #abaeda; /* Grey color */
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/navAdmin') %>
+
+    <div class="container mt-4">
+        <h1 class="mb-4">Feedback Management</h1>
+
+        <!-- Feedback Table -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% feedbacks.forEach((feedback, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <td><%= feedback.name %></td>
+                        <td><%= feedback.email %></td>
+                        <td><%= feedback.message %></td>
+                        <td><%= new Date(feedback.createdAt).toLocaleDateString() %></td>
+                        <td>
+                            <form action="/admin/feedback/<%= feedback._id %>/delete" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-5MdHJ1xNqTScPEvsrU/6s41r5BW0o8bAAfrK2j1Qk2VpTpHFGyjz71LZWjau4zEM" crossorigin="anonymous">
+    </script>
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

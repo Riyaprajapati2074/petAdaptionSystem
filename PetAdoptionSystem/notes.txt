@@ -1,0 +1,17 @@
+step 1: node js install
+step 2 : mongo db install
+step 3: 
+cmd -> node -v, npm -v, mongod -v
+
+step 4: 
+npm install
+
+step 5: 
+node app.js
+
+server is running at the port 8000
+localhost:8000
+
+
+
+
